@@ -1,0 +1,2 @@
+{{define "page"}}{{template "apptop" .}}<div class="board">{{range .Cols}}<section><h2>{{.Name}} <small>{{.N}}</small></h2>{{range .Rows}}<a class="card rv" href="/app/runs/{{.run_id}}"><b>{{trunc 100 .goal}}</b><small>{{with .project}}{{.}}, {{end}}{{with .owner}}{{.}}, {{end}}{{ago .created_at}}</small>{{with .note}}<span class="nt">{{trunc 120 .}}</span>{{end}}<small>{{.files}} {{if eq .files 1}}file{{else}}files{{end}}</small></a>{{else}}<p class="empty">Nothing here.</p>{{end}}</section>{{end}}</div>
+{{template "append" .}}{{end}}

@@ -1,0 +1,2 @@
+{{define "page"}}{{template "apptop" .}}<form method="post" class="card form wide"><p class="note">{{.P.summary}}</p><p class="tpl pre">{{.P.template}}</p>{{range .Blanks}}<label>{{title .}}<input name="b_{{.}}" required maxlength="400"></label>{{end}}<label>Project<select name="project_id"><option value="0">No project</option>{{range .Projects}}<option value="{{.id}}">{{.name}}</option>{{end}}</select></label><button class="btn">Hand over</button></form>
+{{template "append" .}}{{end}}

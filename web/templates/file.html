@@ -1,0 +1,2 @@
+{{define "page"}}{{template "apptop" .}}<div class="tools"><a href="/app/runs/{{.F.run_id}}">Back to the task</a><a class="btn" href="/app/files/{{.F.id}}">Download</a></div><article class="page-sheet">{{template "sheet" .F}}</article>
+{{template "append" .}}{{end}}

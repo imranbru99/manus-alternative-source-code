@@ -1,0 +1,6 @@
+{{define "runactions"}}{{end}}
+{{define "review"}}{{if eq . "approved"}}<span class="tag t-approved">Approved</span>{{else if eq . "changes"}}<span class="tag t-failed">Sent back</span>{{else if eq . "waiting"}}<span class="tag t-waiting">In review</span>{{end}}{{end}}
+{{define "sheet"}}{{if eq .kind "md"}}<div class="md">{{md .content}}</div>{{else if eq .kind "csv"}}<div class="scroll"><table><tr>{{range .head}}<th>{{.}}</th>{{end}}</tr>{{range .rows}}<tr>{{range .}}<td>{{.}}</td>{{end}}</tr>{{end}}</table></div>{{else}}<div class="pre">{{.content}}</div>{{end}}{{end}}
+{{define "extradocs"}}<h2>Start a task and collect its files</h2><pre>curl -X POST {{.Base}}/api/v1/runs \
+  -H "Authorization: Bearer $API_KEY" \
+  -d '{"goal": "Write a brief on container ports", "ref_id": 1}'</pre><p><code>ref_id</code> is an optional project id. Poll <code>GET /api/v1/runs/{id}</code> until <code>run.status</code> is <code>done</code>. The response lists the files. Read each one with <code>GET /api/v1/files/{id}</code>.</p>{{end}}
