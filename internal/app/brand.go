@@ -32,7 +32,9 @@ var Brand = platform.Brand{
 		{Href: "/app/runs", Label: "Tasks", Icon: "play", Min: "viewer"}, {Href: "/app/reviews", Label: "Review queue", Icon: "check", Min: "viewer"}, {Href: "/app/projects", Label: "Projects", Icon: "folder", Min: "viewer"},
 		{Href: "/app/deliverables", Label: "Files", Icon: "file", Min: "viewer"}, {Href: "/app/datasets", Label: "Tables", Icon: "chart", Min: "viewer"}, {Href: "/app/playbooks", Label: "Playbooks", Icon: "book", Min: "viewer"},
 	},
-	Metrics:   map[string]string{"runs": "tasks"},
+	Metrics: map[string]string{"runs": "tasks"},
+	Post: platform.Post{Title: "Say what the file should look like", Summary: "A clear order saves the second round.",
+		Body: "“Look into this” is the most expensive order there is. The work begins with guessing, and the result starts a discussion about what was wanted.\n\nSay who will read the result, how long it may be and what the reader has to decide with it. Name one thing that must not be missing and one that you do not need. That takes two minutes and usually saves an afternoon.\n\nIn Deskhand you can keep such an order as a playbook. The next person then starts with your experience and not with an empty box."},
 	About:     []string{"A chat answer still leaves you with the work of turning it into something you can send. Deskhand is built around the file at the end: the report, the table, the summary for a client.", "Each task shows how the result was reached, so a reviewer can check it before it leaves the team."},
 	DocsIntro: "Use the REST API to start tasks, collect their files and manage projects, tables and playbooks.",
 }
